@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RED-KIRA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020202;color:#ff2424;
+ font-family:monospace;overflow:hidden;
+}
+header{
+ padding:18px;border-bottom:1px solid #650000;
+ display:flex;justify-content:space-between;
+ font-weight:bold;letter-spacing:2px;
+}
+main{padding:20px;max-width:650px;margin:auto}
+h1{text-align:center;font-size:30px;
+ letter-spacing:7px;text-shadow:0 0 15px red}
+.subtitle{text-align:center;color:#9b3333}
+#terminal{
+ height:45vh;overflow:hidden;
+ border:1px solid #570000;padding:12px;
+ background:#050000;line-height:1.8;
+ font-size:12px;
+}
+.progress-title{font-size:12px;margin-top:20px}
+.track{height:9px;background:#300000;margin-top:7px}
+.fill{height:100%;width:0;background:#ff1717;
+ box-shadow:0 0 12px red;transition:width .3s}
+button{
+ display:block;margin:35px auto;
+ padding:17px 35px;background:#8c0000;
+ color:white;border:1px solid red;
+ font-family:monospace;font-weight:bold;
+ font-size:17px;
+}
+#reveal{
+ display:none;text-align:center;
+ position:fixed;inset:0;background:#050000;
+ align-items:center;justify-content:center;
+ flex-direction:column;padding:25px;
+}
+#reveal h1{letter-spacing:2px}
+.heart{font-size:65px}
+.green{color:#ffaaaa}
+</style>
+</head>
+<body>
+<header>
+<span>RED-KIRA</span>
+<span id="clock">00:00:00</span>
+</header>
+
+<main>
+<h1> SYSTEM ACCESS </h1>
+<p class="subtitle">RED-KIRA // TERMINAL</p>
+
+<button id="start" onclick="run()">INICIAR PROTOCOLO</button>
+
+<div id="interface" style="display:none">
+<div id="terminal"></div>
+
+<div class="progress-title">NETWORK ANALYSIS</div>
+<div class="track"><div class="fill" id="p1"></div></div>
+
+<div class="progress-title">SYSTEM CHECK</div>
+<div class="track"><div class="fill" id="p2"></div></div>
+
+<div class="progress-title">FINAL PROCESS</div>
+<div class="track"><div class="fill" id="p3"></div></div>
+</div>
+</main>
+
+<div id="reveal">
+<div class="danger ⚠️</div>
+<h1>PELIGRO⚠️☢️ ¡fuiste hackeada por kir4!</h1>
+<h2 class="green">ahora no te salvas</h2></p>
+<h1>IRE POR TI☠️💀</h1>
+</div>
+
+<script>
+setInterval(()=>{
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("es-AR");
+},1000);
+
+const tasks=[
+"INITIALIZING RED-KIRA...",
+"LOADING SYSTEM MODULES...",
+"CHECKING NETWORK STATUS...",
+"ANALYZING CONNECTION...",
+"VERIFYING SYSTEM CONFIGURATION...",
+"PROCESSING DATA...",
+"CHECKING SECURITY STATUS...",
+"PREPARING FINAL SEQUENCE...",
+"PROCESS COMPLETED."
+];
+
+function run(){
+ document.getElementById("start").style.display="none";
+ document.getElementById("interface").style.display="block";
+ const terminal=document.getElementById("terminal");
+ let i=0;
+
+ function next(){
+  if(i>=tasks.length){
+   setTimeout(()=>{
+    document.getElementById("reveal").style.display="flex";
+   },1800);
+   return;
+  }
+
+  let line=document.createElement("div");
+  line.textContent="> "+tasks[i];
+  terminal.appendChild(line);
+  terminal.scrollTop=terminal.scrollHeight;
+
+  let percent=(i+1)/tasks.length*100;
+  document.getElementById("p1").style.width=percent+"%";
+  document.getElementById("p2").style.width=Math.max(0,percent-12)+"%";
+  document.getElementById("p3").style.width=Math.max(0,percent-25)+"%";
+
+  i++;
+  setTimeout(next,1400);
+ }
+ next();
+}
+</script>
+</body>
+</html>
+
